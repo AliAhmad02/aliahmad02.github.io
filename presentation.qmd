@@ -1,122 +1,83 @@
 ---
-title: "Towards an electroabsorption-based photonic activation function"
-bibliography: "refs.bib"
+title: "Photonics Meeting"
+bibliography: "references.bib"
 format:
     revealjs:
         theme: [default, clean.scss]
         transition: fade
         transition-speed: fast
         embed-resources: false
-subtitle: "Introduction to neuromorphic photonics"
+subtitle: "Electrical tuning of partially-etched slot waveguide"
 author:
     - name: "Ali Ahmad"
-      email: "ali.ahmad@nbi.ku.dk"
-      affiliations: "University of Copenhagen"
+      email: "aa1877@exeter.ac.uk"
+      affiliations: "University of Exeter"
 date: last-modified
 ---
 
-## Brief introduction to neural networks
-Neuromorphic computing is a paradigm based on ANNs, which process information in a distributed manner. This is a benefit for certain tasks—usually ones unsuited for regular computing.
+## Introduction
+We are interested in optoelectronic devices that can perform computations, with
+non-linearities being particularly interesting for the purposes of neuromorphic
+photonics. Our work takes inspiration from two previous works, the Contactless
+Integrated Photonic Probe (CLIPP) concept from the group at
+Polytechnic University of Milan [@clipp] and the Dopant Network Processing Units (DNPUs)
+from the University of Twente [@dnpu].
 
-:::: {.columns}
+## Contactless Integrated Photonic Probe
 
-::: {.column width="55%"}
-- Neural networks: Neurons and weights:
-$$
-\small
-\mathbf{W}^{(1)}\mathbf{x}=w_{11}x_1+w_{12}x_2+w_{13}x_3
-$$
-- From linear regression to something useful.
-- Non-linear activation function&rarr;UAT.
-- So, neural networks are "just" glorified curve-fitting (many-dimensional, $\sim10^9$ parameters).
-:::
+- Waveguide with capacitively coupled electrical contacts.
+- Allows sensing of light without affecting it in any way, as the presence of
+light changes the electrical conductivity of the waveguide.
+- Physical effect: SSA.
 
-::: {.column width="45%"}
-![](Figures/NN_basics.png){.absolute bottom=0 right=0}
-:::
+![Figure 1: Sketch of the CLIPP [@clipp]](Figures/clipp.png){fig-align="right"}
 
-::::
+## Dopant network processing units
 
-## Why photonics?
-- "Massively distributed hardware relies heavily [...] on massively parallel interconnections between lumped elements."
-- Efficient linear operations, less heat, less long-range frequency-dependent signal distortion.
-- Time-division multiplexing trades bandwidth for interconnectivity.
-
-Thus, the applications that benefit from neuromorphic photonics are ones that require *low latency*, *high bandwidth* and *low energies* [@Shastri2020PhotonicsFA]:
-
-- Qubit readout classification.
-- Particle classification in high-energy physics.
-- Non-linear optimization problems.
-
-## Components of a photonic neural network
-- Need to receive/distribute multiple inputs/outputs (fan-in/out). Often done with wavelength multiplexing.
-- Implementation of reconfigurable weights and weighted sum (matmul).
-- Non-linear activation function.
-- Get result at the end (typically detection).
-
-:::: {.columns}
-
-::: {.column width="45%"}
-Figure courtesy of [@Shastri2020PhotonicsFA]
-:::
-
-::: {.column width="55%"}
-![](Figures/overview.png){width=100% fig-align="right"}
-:::
-::::
-
-## Physical implementation of neural network weights
-- As mentioned, we need weighted interconnections that can be combined with weighted sums (matrix-vector multiplication).
-- Typically implemented with either a wavelength-based approach or a mode-based approach (see next slides).
-- Neural network weights have no restrictions on their values. It is not enough to implement unitary transformations; we need arbitrary transformations.
-- Training is done by tuning the weights. Thus, the weight implementation *must* be reconfigurable.
-
-## Wavelength-based weight implementation
-The wavelength-based approach is typically implemented using micro ring resonators (MRRs), in the "broadcast-and-weight" architecture introduced by [@7479545]. The MRRs act as attenuators, "weighting" the signals.
-
-![](Figures/MRR.svg){}
-
-## Mode-based weight implementation
-As we know, MZIs can be used to implement any unitary transformation, which is not sufficient for all possible weight matrices. However, it turns out that *any* transformation can be implemented as the product of a diagonal matrix and two unitary matrices. Figure courtesy of [@Shen_2017].
-
-![](Figures/MZI_mesh.png){fig-align="center"}
-
-## Implementation of non-linear activation functions
 :::: {.columns}
 
 ::: {.column width="50%"}
-**O/E/O activation functions**
-
-- Typical implementation: Detector for O/E conversion, then some electronics for nonlinearity and E/O conversion.
-- Ease of implementation.
-- Possibility of amplified output signal.
-- Bandwidth limitations.
-- High energy consumption.
-:::
+- Encode data and "weights" in electrode voltages.
+- Can solve non-linearly separable problems.
+- Requires fewer units than traditional neural network.
+::: 
 
 ::: {.column width="50%"}
-**All-optical activation functions**
 
-- Typical implementation: Some process in the optical domain where transmission is nonlinear. Examples include PCMs, FCA, saturable absorption.
-- Harder to implement, optical nonlinearity is often weak.
-- Lower energy consumption.
-- Integration and scalability.
-:::
+![Figure 2: Physical structure of the DNPU [@dnpu]](Figures/dnpu.png){}
+::: 
 
 ::::
 
-. . .
+## Device geometry and working principle
 
-![](Figures/activation_functions.png){.absolute top=100 left=100}
+- Partially-etched slot waveguide with electrical contacts.
+- Try to see if current can be modulated by light in waveguide.
 
-## Optoelectronic nonlinearity implementation
-The implementation from [@9864251] uses a balanced photodetector, followed by a transimpedance amplifier to convert the photocurrent to a voltage signal. This is used to control a ring modulator, which is used to perform the E/O conversion, resulting in non-linear transmission.
+![Figure 3: Sketch of proposed device](Figures/slot_wg.svg)
 
-![](Figures/OEO_activation.png){.nostretch fig-align="center"}
+## Simulation setup
+- Add a 2 nm shell all around the surface with appropriate mesh overrides.
+- Assume some $\alpha_{SSA}$ and add imaginary refractive index to the shell:
+$$\kappa = \frac{\alpha_{SSA}\lambda}{4\pi}$$
+- After simulation, calculate net absorption by
 
-## All-optical nonlinearity implementation
-Implementation from [@Shi_2022] is based on a Ge-Si waveguide-integrated photodetector with a shortened electrode. FCA occurs in the electrodeless region, providing the nonlinearity (no FCA in the electrode region, where carriers are absorbed instantly). FCA is intraband (i.e. generates no photocurrent), but some photocurrent is generated due to intrinsic absorption. This can be used for monitoring the power in the NN.
+$$\alpha = \frac{\omega \int_{SSA}|E|^2 \Im{(\varepsilon)} d\mathbf{s}}{\int \mathbf{E}\times \mathbf{H}d\mathbf{s}}$$
 
-![](Figures/Si_Ge_activation.png){fig-align="center"}
+- Finally, get optimization parameter, SSA %
+
+$$SSA \% = 100\%\left(1-e^{-\alpha L}\right)$$
+
+## Simulation results (so far)
+- Initial set of "rough" simulations $\mathrm{h_{slab}}=[10; 60]$, $\mathrm{w_{rail}}=[100; 250]$, $\mathrm{w_{slot}}=[10; 160]$ (all in nm).
+- Second optimization run: $\mathrm{h_{slab}}=[7; 25]$, $\mathrm{w_{rail}}=[60; 190]$, $\mathrm{w_{slot}}=[10; 35]$ (all in nm).
+
+![Figure 4: (left) Sweep for $\mathrm{w_{slot}}=10\mathrm{nm}$ and (right) 2D mode profile for optimal solution ($\mathrm{h_{slab}}=7\mathrm{nm}$, $\mathrm{w_{slot}=10\mathrm{nm}}$, $\mathrm{w_{rail}=160\mathrm{nm}}$, $TE\%=96.42\%$)](Figures/sim.svg) 
+
+## Things to do
+
+- Take one of the good (and realistic) solutions and do a full propagation simulation with FDTD.
+- Perform charge transport simulation.
+- Probably need an analytical model for SSA for the above.
 
 ## Bibliography

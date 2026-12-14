@@ -6,22 +6,28 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Ali Ahmad">
-  <meta name="dcterms.date" content="2026-02-09">
-  <title>Towards an electroabsorption-based photonic activation function</title>
+  <meta name="dcterms.date" content="2026-12-08">
+  <title>Photonics Meeting</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -33,7 +39,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -50,7 +55,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-5ae9c59b2727fcd5357d4f034d95f9e0.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-7ad92b9edfb8c06a94474e9745014179.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -148,153 +153,103 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Towards an electroabsorption-based photonic activation function</h1>
-  <p class="subtitle">Introduction to neuromorphic photonics</p>
+  <h1 class="title">Photonics Meeting</h1>
+  <p class="subtitle">Electrical tuning of partially-etched slot waveguide</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Ali Ahmad 
+Ali Ahmad
 </div>
 <div class="quarto-title-author-email">
-<a href="mailto:ali.ahmad@nbi.ku.dk">ali.ahmad@nbi.ku.dk</a>
+<a href="mailto:aa1877@exeter.ac.uk">aa1877@exeter.ac.uk</a>
 </div>
         <p class="quarto-title-affiliation">
-            University of Copenhagen
+            University of Exeter
           </p>
     </div>
 </div>
 
-  <p class="date">2026-02-09</p>
+  <p class="date">2026-12-08</p>
 </section>
-<section id="brief-introduction-to-neural-networks" class="slide level2">
-<h2>Brief introduction to neural networks</h2>
-<p>Neuromorphic computing is a paradigm based on ANNs, which process information in a distributed manner. This is a benefit for certain tasks—usually ones unsuited for regular computing.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
-<ul>
-<li>Neural networks: Neurons and weights: <span class="math display">\[
-\small
-\mathbf{W}^{(1)}\mathbf{x}=w_{11}x_1+w_{12}x_2+w_{13}x_3
-\]</span></li>
-<li>From linear regression to something useful.</li>
-<li>Non-linear activation function→UAT.</li>
-<li>So, neural networks are “just” glorified curve-fitting (many-dimensional, <span class="math inline">\(\sim10^9\)</span> parameters).</li>
-</ul>
-</div><div class="column" style="width:45%;">
-<p><img data-src="Figures/NN_basics.png" class="absolute" style="bottom: 0px; right: 0px; "></p>
-</div></div>
+<section id="introduction" class="slide level2">
+<h2>Introduction</h2>
+<p>We are interested in optoelectronic devices that can perform computations, with non-linearities being particularly interesting for the purposes of neuromorphic photonics. Our work takes inspiration from two previous works, the Contactless Integrated Photonic Probe (CLIPP) concept from the group at Polytechnic University of Milan <span class="citation" data-cites="clipp">(<a href="#/bibliography" role="doc-biblioref" onclick="">Morichetti et al. 2014</a>)</span> and the Dopant Network Processing Units (DNPUs) from the University of Twente <span class="citation" data-cites="dnpu">(<a href="#/bibliography" role="doc-biblioref" onclick="">Chen et al. 2020</a>)</span>.</p>
 </section>
-<section id="why-photonics" class="slide level2">
-<h2>Why photonics?</h2>
+<section id="contactless-integrated-photonic-probe" class="slide level2">
+<h2>Contactless Integrated Photonic Probe</h2>
 <ul>
-<li>“Massively distributed hardware relies heavily […] on massively parallel interconnections between lumped elements.”</li>
-<li>Efficient linear operations, less heat, less long-range frequency-dependent signal distortion.</li>
-<li>Time-division multiplexing trades bandwidth for interconnectivity.</li>
+<li>Waveguide with capacitively coupled electrical contacts.</li>
+<li>Allows sensing of light without affecting it in any way, as the presence of light changes the electrical conductivity of the waveguide.</li>
+<li>Physical effect: SSA.</li>
 </ul>
-<p>Thus, the applications that benefit from neuromorphic photonics are ones that require <em>low latency</em>, <em>high bandwidth</em> and <em>low energies</em> <span class="citation" data-cites="Shastri2020PhotonicsFA">(<a href="#/bibliography" role="doc-biblioref" onclick="">Shastri et al. 2020</a>)</span>:</p>
-<ul>
-<li>Qubit readout classification.</li>
-<li>Particle classification in high-energy physics.</li>
-<li>Non-linear optimization problems.</li>
-</ul>
-</section>
-<section id="components-of-a-photonic-neural-network" class="slide level2">
-<h2>Components of a photonic neural network</h2>
-<ul>
-<li>Need to receive/distribute multiple inputs/outputs (fan-in/out). Often done with wavelength multiplexing.</li>
-<li>Implementation of reconfigurable weights and weighted sum (matmul).</li>
-<li>Non-linear activation function.</li>
-<li>Get result at the end (typically detection).</li>
-</ul>
-<div class="columns">
-<div class="column" style="width:45%;">
-<p>Figure courtesy of <span class="citation" data-cites="Shastri2020PhotonicsFA">(<a href="#/bibliography" role="doc-biblioref" onclick="">Shastri et al. 2020</a>)</span></p>
-</div><div class="column" style="width:55%;">
-<div class="quarto-figure quarto-figure-right">
-<figure>
-<p><img data-src="Figures/overview.png" class="quarto-figure quarto-figure-right" style="width:100.0%"></p>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="physical-implementation-of-neural-network-weights" class="slide level2">
-<h2>Physical implementation of neural network weights</h2>
-<ul>
-<li>As mentioned, we need weighted interconnections that can be combined with weighted sums (matrix-vector multiplication).</li>
-<li>Typically implemented with either a wavelength-based approach or a mode-based approach (see next slides).</li>
-<li>Neural network weights have no restrictions on their values. It is not enough to implement unitary transformations; we need arbitrary transformations.</li>
-<li>Training is done by tuning the weights. Thus, the weight implementation <em>must</em> be reconfigurable.</li>
-</ul>
-</section>
-<section id="wavelength-based-weight-implementation" class="slide level2">
-<h2>Wavelength-based weight implementation</h2>
-<p>The wavelength-based approach is typically implemented using micro ring resonators (MRRs), in the “broadcast-and-weight” architecture introduced by <span class="citation" data-cites="7479545">(<a href="#/bibliography" role="doc-biblioref" onclick="">Tait et al. 2016</a>)</span>. The MRRs act as attenuators, “weighting” the signals.</p>
 
-<img data-src="Figures/MRR.svg" class="r-stretch"></section>
-<section id="mode-based-weight-implementation" class="slide level2">
-<h2>Mode-based weight implementation</h2>
-<p>As we know, MZIs can be used to implement any unitary transformation, which is not sufficient for all possible weight matrices. However, it turns out that <em>any</em> transformation can be implemented as the product of a diagonal matrix and two unitary matrices. Figure courtesy of <span class="citation" data-cites="Shen_2017">(<a href="#/bibliography" role="doc-biblioref" onclick="">Shen et al. 2017</a>)</span>.</p>
-
-<img data-src="Figures/MZI_mesh.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="implementation-of-non-linear-activation-functions" class="slide level2">
-<h2>Implementation of non-linear activation functions</h2>
+<img data-src="Figures/clipp.png" class="r-stretch quarto-figure-right"><p class="caption">Figure 1: Sketch of the CLIPP <span class="citation" data-cites="clipp">(<a href="#/bibliography" role="doc-biblioref" onclick="">Morichetti et al. 2014</a>)</span></p></section>
+<section id="dopant-network-processing-units" class="slide level2">
+<h2>Dopant network processing units</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>O/E/O activation functions</strong></p>
 <ul>
-<li>Typical implementation: Detector for O/E conversion, then some electronics for nonlinearity and E/O conversion.</li>
-<li>Ease of implementation.</li>
-<li>Possibility of amplified output signal.</li>
-<li>Bandwidth limitations.</li>
-<li>High energy consumption.</li>
+<li>Encode data and “weights” in electrode voltages.</li>
+<li>Can solve non-linearly separable problems.</li>
+<li>Requires fewer units than traditional neural network.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><strong>All-optical activation functions</strong></p>
-<ul>
-<li>Typical implementation: Some process in the optical domain where transmission is nonlinear. Examples include PCMs, FCA, saturable absorption.</li>
-<li>Harder to implement, optical nonlinearity is often weak.</li>
-<li>Lower energy consumption.</li>
-<li>Integration and scalability.</li>
-</ul>
-</div></div>
-<div class="fragment">
-<p><img data-src="Figures/activation_functions.png" class="absolute" style="top: 100px; left: 100px; "></p>
-</div>
-</section>
-<section id="optoelectronic-nonlinearity-implementation" class="slide level2">
-<h2>Optoelectronic nonlinearity implementation</h2>
-<p>The implementation from <span class="citation" data-cites="9864251">(<a href="#/bibliography" role="doc-biblioref" onclick="">Nezami et al. 2023</a>)</span> uses a balanced photodetector, followed by a transimpedance amplifier to convert the photocurrent to a voltage signal. This is used to control a ring modulator, which is used to perform the E/O conversion, resulting in non-linear transmission.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Figures/OEO_activation.png" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="Figures/dnpu.png"></p>
+<figcaption>Figure 2: Physical structure of the DNPU <span class="citation" data-cites="dnpu">(<a href="#/bibliography" role="doc-biblioref" onclick="">Chen et al. 2020</a>)</span></figcaption>
 </figure>
 </div>
+</div></div>
 </section>
-<section id="all-optical-nonlinearity-implementation" class="slide level2">
-<h2>All-optical nonlinearity implementation</h2>
-<p>Implementation from <span class="citation" data-cites="Shi_2022">(<a href="#/bibliography" role="doc-biblioref" onclick="">Shi et al. 2022</a>)</span> is based on a Ge-Si waveguide-integrated photodetector with a shortened electrode. FCA occurs in the electrodeless region, providing the nonlinearity (no FCA in the electrode region, where carriers are absorbed instantly). FCA is intraband (i.e.&nbsp;generates no photocurrent), but some photocurrent is generated due to intrinsic absorption. This can be used for monitoring the power in the NN.</p>
+<section id="device-geometry-and-working-principle" class="slide level2">
+<h2>Device geometry and working principle</h2>
+<ul>
+<li>Partially-etched slot waveguide with electrical contacts.</li>
+<li>Try to see if current can be modulated by light in waveguide.</li>
+</ul>
 
-<img data-src="Figures/Si_Ge_activation.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<img data-src="Figures/slot_wg.svg" class="r-stretch quarto-figure-center"><p class="caption">Figure 3: Sketch of proposed device</p></section>
+<section id="simulation-setup" class="slide level2">
+<h2>Simulation setup</h2>
+<ul>
+<li>Add a 2 nm shell all around the surface with appropriate mesh overrides.</li>
+<li>Assume some <span class="math inline">\(\alpha_{SSA}\)</span> and add imaginary refractive index to the shell: <span class="math display">\[\kappa = \frac{\alpha_{SSA}\lambda}{4\pi}\]</span></li>
+<li>After simulation, calculate net absorption by</li>
+</ul>
+<p><span class="math display">\[\alpha = \frac{\omega \int_{SSA}|E|^2 \Im{(\varepsilon)} d\mathbf{s}}{\int \mathbf{E}\times \mathbf{H}d\mathbf{s}}\]</span></p>
+<ul>
+<li>Finally, get optimization parameter, SSA %</li>
+</ul>
+<p><span class="math display">\[SSA \% = 100\%\left(1-e^{-\alpha L}\right)\]</span></p>
+</section>
+<section id="simulation-results-so-far" class="slide level2">
+<h2>Simulation results (so far)</h2>
+<ul>
+<li>Initial set of “rough” simulations <span class="math inline">\(\mathrm{h_{slab}}=[10; 60]\)</span>, <span class="math inline">\(\mathrm{w_{rail}}=[100; 250]\)</span>, <span class="math inline">\(\mathrm{w_{slot}}=[10; 160]\)</span> (all in nm).</li>
+<li>Second optimization run: <span class="math inline">\(\mathrm{h_{slab}}=[7; 25]\)</span>, <span class="math inline">\(\mathrm{w_{rail}}=[60; 190]\)</span>, <span class="math inline">\(\mathrm{w_{slot}}=[10; 35]\)</span> (all in nm).</li>
+</ul>
+
+<img data-src="Figures/sim.svg" class="r-stretch quarto-figure-center"><p class="caption">Figure 4: (left) Sweep for <span class="math inline">\(\mathrm{w_{slot}}=10\mathrm{nm}\)</span> and (right) 2D mode profile for optimal solution (<span class="math inline">\(\mathrm{h_{slab}}=7\mathrm{nm}\)</span>, <span class="math inline">\(\mathrm{w_{slot}=10\mathrm{nm}}\)</span>, <span class="math inline">\(\mathrm{w_{rail}=160\mathrm{nm}}\)</span>, <span class="math inline">\(TE\%=96.42\%\)</span>)</p></section>
+<section id="things-to-do" class="slide level2">
+<h2>Things to do</h2>
+<ul>
+<li>Take one of the good (and realistic) solutions and do a full propagation simulation with FDTD.</li>
+<li>Perform charge transport simulation.</li>
+<li>Probably need an analytical model for SSA for the above.</li>
+</ul>
+</section>
 <section id="bibliography" class="slide level2 smaller scrollable">
 <h2>Bibliography</h2>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-9864251" class="csl-entry" role="listitem">
-Nezami, Mohammadreza Sanadgol, Thomas Ferreira de Lima, Matthew Mitchell, Shangxuan Yu, Jing Wang, Simon Bilodeau, Weipeng Zhang, et al. 2023. <span>“Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators.”</span> <em>IEEE Journal of Selected Topics in Quantum Electronics</em> 29 (2: Optical Computing): 1–11. <a href="https://doi.org/10.1109/JSTQE.2022.3200604">https://doi.org/10.1109/JSTQE.2022.3200604</a>.
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-dnpu" class="csl-entry" role="listitem">
+Chen, Tao, Jeroen {van Gelder}, Bram {van de Ven}, et al. 2020. <span>“Classification with a Disordered Dopant-Atom Network in Silicon.”</span> <em>Nature</em> 577 (January): 341–45. <a href="https://doi.org/10.1038/s41586-019-1901-0">https://doi.org/10.1038/s41586-019-1901-0</a>.
 </div>
-<div id="ref-Shastri2020PhotonicsFA" class="csl-entry" role="listitem">
-Shastri, Bhavin J., Alexander N. Tait, Thomas Ferreira de Lima, Wolfram H. P. Pernice, Harish Bhaskaran, C. David Wright, and Paul R. Prucnal. 2020. <span>“Photonics for Artificial Intelligence and Neuromorphic Computing.”</span> <em>Nature Photonics</em> 15: 102–14. <a href="https://api.semanticscholar.org/CorpusID:226226728">https://api.semanticscholar.org/CorpusID:226226728</a>.
-</div>
-<div id="ref-Shen_2017" class="csl-entry" role="listitem">
-Shen, Yichen, Nicholas C. Harris, Scott Skirlo, Mihika Prabhu, Tom Baehr-Jones, Michael Hochberg, Xin Sun, et al. 2017. <span>“Deep Learning with Coherent Nanophotonic Circuits.”</span> <em>Nature Photonics</em> 11 (7): 441–46. <a href="https://doi.org/10.1038/nphoton.2017.93">https://doi.org/10.1038/nphoton.2017.93</a>.
-</div>
-<div id="ref-Shi_2022" class="csl-entry" role="listitem">
-Shi, Yang, Junyu Ren, Guanyu Chen, Wei Liu, Chuqi Jin, Xiangyu Guo, Yu Yu, and Xinliang Zhang. 2022. <span>“Nonlinear Germanium-Silicon Photodiode for Activation and Monitoring in Photonic Neuromorphic Networks.”</span> <em>Nature Communications</em> 13 (1). <a href="https://doi.org/10.1038/s41467-022-33877-7">https://doi.org/10.1038/s41467-022-33877-7</a>.
-</div>
-<div id="ref-7479545" class="csl-entry" role="listitem">
-Tait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. Shastri, Mitchell A. Nahmias, and Paul R. Prucnal. 2016. <span>“Microring Weight Banks.”</span> <em>IEEE Journal of Selected Topics in Quantum Electronics</em> 22 (6): 312–25. <a href="https://doi.org/10.1109/JSTQE.2016.2573583">https://doi.org/10.1109/JSTQE.2016.2573583</a>.
+<div id="ref-clipp" class="csl-entry" role="listitem">
+Morichetti, Francesco, Stefano Grillanda, Marco Carminati, et al. 2014. <span>“Non-Invasive on-Chip Light Observation by Contactless Waveguide Conductivity Monitoring.”</span> <em>IEEE Journal of Selected Topics in Quantum Electronics</em> 20 (4): 292–301. <a href="https://doi.org/10.1109/JSTQE.2014.2300046">https://doi.org/10.1109/JSTQE.2014.2300046</a>.
 </div>
 </div>
 </section>
@@ -333,7 +288,7 @@ Tait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. 
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -588,7 +543,8 @@ Tait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. 
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -597,8 +553,69 @@ Tait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. 
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -612,6 +629,7 @@ Tait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. 
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

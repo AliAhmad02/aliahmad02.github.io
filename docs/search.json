@@ -1,72 +1,58 @@
 [
   {
-    "objectID": "presentation.html#brief-introduction-to-neural-networks",
-    "href": "presentation.html#brief-introduction-to-neural-networks",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Brief introduction to neural networks",
-    "text": "Brief introduction to neural networks\nNeuromorphic computing is a paradigm based on ANNs, which process information in a distributed manner. This is a benefit for certain tasks—usually ones unsuited for regular computing.\n\n\n\nNeural networks: Neurons and weights: \\[\n\\small\n\\mathbf{W}^{(1)}\\mathbf{x}=w_{11}x_1+w_{12}x_2+w_{13}x_3\n\\]\nFrom linear regression to something useful.\nNon-linear activation function→UAT.\nSo, neural networks are “just” glorified curve-fitting (many-dimensional, \\(\\sim10^9\\) parameters)."
+    "objectID": "presentation.html#introduction",
+    "href": "presentation.html#introduction",
+    "title": "Photonics Meeting",
+    "section": "Introduction",
+    "text": "Introduction\nWe are interested in optoelectronic devices that can perform computations, with non-linearities being particularly interesting for the purposes of neuromorphic photonics. Our work takes inspiration from two previous works, the Contactless Integrated Photonic Probe (CLIPP) concept from the group at Polytechnic University of Milan (Morichetti et al. 2014) and the Dopant Network Processing Units (DNPUs) from the University of Twente (Chen et al. 2020)."
   },
   {
-    "objectID": "presentation.html#why-photonics",
-    "href": "presentation.html#why-photonics",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Why photonics?",
-    "text": "Why photonics?\n\n“Massively distributed hardware relies heavily […] on massively parallel interconnections between lumped elements.”\nEfficient linear operations, less heat, less long-range frequency-dependent signal distortion.\nTime-division multiplexing trades bandwidth for interconnectivity.\n\nThus, the applications that benefit from neuromorphic photonics are ones that require low latency, high bandwidth and low energies (Shastri et al. 2020):\n\nQubit readout classification.\nParticle classification in high-energy physics.\nNon-linear optimization problems."
+    "objectID": "presentation.html#contactless-integrated-photonic-probe",
+    "href": "presentation.html#contactless-integrated-photonic-probe",
+    "title": "Photonics Meeting",
+    "section": "Contactless Integrated Photonic Probe",
+    "text": "Contactless Integrated Photonic Probe\n\nWaveguide with capacitively coupled electrical contacts.\nAllows sensing of light without affecting it in any way, as the presence of light changes the electrical conductivity of the waveguide.\nPhysical effect: SSA.\n\n\nFigure 1: Sketch of the CLIPP (Morichetti et al. 2014)"
   },
   {
-    "objectID": "presentation.html#components-of-a-photonic-neural-network",
-    "href": "presentation.html#components-of-a-photonic-neural-network",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Components of a photonic neural network",
-    "text": "Components of a photonic neural network\n\nNeed to receive/distribute multiple inputs/outputs (fan-in/out). Often done with wavelength multiplexing.\nImplementation of reconfigurable weights and weighted sum (matmul).\nNon-linear activation function.\nGet result at the end (typically detection).\n\n\n\nFigure courtesy of (Shastri et al. 2020)"
+    "objectID": "presentation.html#dopant-network-processing-units",
+    "href": "presentation.html#dopant-network-processing-units",
+    "title": "Photonics Meeting",
+    "section": "Dopant network processing units",
+    "text": "Dopant network processing units\n\n\n\nEncode data and “weights” in electrode voltages.\nCan solve non-linearly separable problems.\nRequires fewer units than traditional neural network.\n\n\n\n\n\nFigure 2: Physical structure of the DNPU (Chen et al. 2020)"
   },
   {
-    "objectID": "presentation.html#physical-implementation-of-neural-network-weights",
-    "href": "presentation.html#physical-implementation-of-neural-network-weights",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Physical implementation of neural network weights",
-    "text": "Physical implementation of neural network weights\n\nAs mentioned, we need weighted interconnections that can be combined with weighted sums (matrix-vector multiplication).\nTypically implemented with either a wavelength-based approach or a mode-based approach (see next slides).\nNeural network weights have no restrictions on their values. It is not enough to implement unitary transformations; we need arbitrary transformations.\nTraining is done by tuning the weights. Thus, the weight implementation must be reconfigurable."
+    "objectID": "presentation.html#device-geometry-and-working-principle",
+    "href": "presentation.html#device-geometry-and-working-principle",
+    "title": "Photonics Meeting",
+    "section": "Device geometry and working principle",
+    "text": "Device geometry and working principle\n\nPartially-etched slot waveguide with electrical contacts.\nTry to see if current can be modulated by light in waveguide.\n\n\nFigure 3: Sketch of proposed device"
   },
   {
-    "objectID": "presentation.html#wavelength-based-weight-implementation",
-    "href": "presentation.html#wavelength-based-weight-implementation",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Wavelength-based weight implementation",
-    "text": "Wavelength-based weight implementation\nThe wavelength-based approach is typically implemented using micro ring resonators (MRRs), in the “broadcast-and-weight” architecture introduced by (Tait et al. 2016). The MRRs act as attenuators, “weighting” the signals."
+    "objectID": "presentation.html#simulation-setup",
+    "href": "presentation.html#simulation-setup",
+    "title": "Photonics Meeting",
+    "section": "Simulation setup",
+    "text": "Simulation setup\n\nAdd a 2 nm shell all around the surface with appropriate mesh overrides.\nAssume some \\(\\alpha_{SSA}\\) and add imaginary refractive index to the shell: \\[\\kappa = \\frac{\\alpha_{SSA}\\lambda}{4\\pi}\\]\nAfter simulation, calculate net absorption by\n\n\\[\\alpha = \\frac{\\omega \\int_{SSA}|E|^2 \\Im{(\\varepsilon)} d\\mathbf{s}}{\\int \\mathbf{E}\\times \\mathbf{H}d\\mathbf{s}}\\]\n\nFinally, get optimization parameter, SSA %\n\n\\[SSA \\% = 100\\%\\left(1-e^{-\\alpha L}\\right)\\]"
   },
   {
-    "objectID": "presentation.html#mode-based-weight-implementation",
-    "href": "presentation.html#mode-based-weight-implementation",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Mode-based weight implementation",
-    "text": "Mode-based weight implementation\nAs we know, MZIs can be used to implement any unitary transformation, which is not sufficient for all possible weight matrices. However, it turns out that any transformation can be implemented as the product of a diagonal matrix and two unitary matrices. Figure courtesy of (Shen et al. 2017)."
+    "objectID": "presentation.html#simulation-results-so-far",
+    "href": "presentation.html#simulation-results-so-far",
+    "title": "Photonics Meeting",
+    "section": "Simulation results (so far)",
+    "text": "Simulation results (so far)\n\nInitial set of “rough” simulations \\(\\mathrm{h_{slab}}=[10; 60]\\), \\(\\mathrm{w_{rail}}=[100; 250]\\), \\(\\mathrm{w_{slot}}=[10; 160]\\) (all in nm).\nSecond optimization run: \\(\\mathrm{h_{slab}}=[7; 25]\\), \\(\\mathrm{w_{rail}}=[60; 190]\\), \\(\\mathrm{w_{slot}}=[10; 35]\\) (all in nm).\n\n\nFigure 4: (left) Sweep for \\(\\mathrm{w_{slot}}=10\\mathrm{nm}\\) and (right) 2D mode profile for optimal solution (\\(\\mathrm{h_{slab}}=7\\mathrm{nm}\\), \\(\\mathrm{w_{slot}=10\\mathrm{nm}}\\), \\(\\mathrm{w_{rail}=160\\mathrm{nm}}\\), \\(TE\\%=96.42\\%\\))"
   },
   {
-    "objectID": "presentation.html#implementation-of-non-linear-activation-functions",
-    "href": "presentation.html#implementation-of-non-linear-activation-functions",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Implementation of non-linear activation functions",
-    "text": "Implementation of non-linear activation functions\n\n\nO/E/O activation functions\n\nTypical implementation: Detector for O/E conversion, then some electronics for nonlinearity and E/O conversion.\nEase of implementation.\nPossibility of amplified output signal.\nBandwidth limitations.\nHigh energy consumption.\n\n\nAll-optical activation functions\n\nTypical implementation: Some process in the optical domain where transmission is nonlinear. Examples include PCMs, FCA, saturable absorption.\nHarder to implement, optical nonlinearity is often weak.\nLower energy consumption.\nIntegration and scalability."
-  },
-  {
-    "objectID": "presentation.html#optoelectronic-nonlinearity-implementation",
-    "href": "presentation.html#optoelectronic-nonlinearity-implementation",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "Optoelectronic nonlinearity implementation",
-    "text": "Optoelectronic nonlinearity implementation\nThe implementation from (Nezami et al. 2023) uses a balanced photodetector, followed by a transimpedance amplifier to convert the photocurrent to a voltage signal. This is used to control a ring modulator, which is used to perform the E/O conversion, resulting in non-linear transmission."
-  },
-  {
-    "objectID": "presentation.html#all-optical-nonlinearity-implementation",
-    "href": "presentation.html#all-optical-nonlinearity-implementation",
-    "title": "Towards an electroabsorption-based photonic activation function",
-    "section": "All-optical nonlinearity implementation",
-    "text": "All-optical nonlinearity implementation\nImplementation from (Shi et al. 2022) is based on a Ge-Si waveguide-integrated photodetector with a shortened electrode. FCA occurs in the electrodeless region, providing the nonlinearity (no FCA in the electrode region, where carriers are absorbed instantly). FCA is intraband (i.e. generates no photocurrent), but some photocurrent is generated due to intrinsic absorption. This can be used for monitoring the power in the NN."
+    "objectID": "presentation.html#things-to-do",
+    "href": "presentation.html#things-to-do",
+    "title": "Photonics Meeting",
+    "section": "Things to do",
+    "text": "Things to do\n\nTake one of the good (and realistic) solutions and do a full propagation simulation with FDTD.\nPerform charge transport simulation.\nProbably need an analytical model for SSA for the above."
   },
   {
     "objectID": "presentation.html#bibliography",
     "href": "presentation.html#bibliography",
-    "title": "Towards an electroabsorption-based photonic activation function",
+    "title": "Photonics Meeting",
     "section": "Bibliography",
-    "text": "Bibliography\n\n\n\n\nNezami, Mohammadreza Sanadgol, Thomas Ferreira de Lima, Matthew Mitchell, Shangxuan Yu, Jing Wang, Simon Bilodeau, Weipeng Zhang, et al. 2023. “Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators.” IEEE Journal of Selected Topics in Quantum Electronics 29 (2: Optical Computing): 1–11. https://doi.org/10.1109/JSTQE.2022.3200604.\n\n\nShastri, Bhavin J., Alexander N. Tait, Thomas Ferreira de Lima, Wolfram H. P. Pernice, Harish Bhaskaran, C. David Wright, and Paul R. Prucnal. 2020. “Photonics for Artificial Intelligence and Neuromorphic Computing.” Nature Photonics 15: 102–14. https://api.semanticscholar.org/CorpusID:226226728.\n\n\nShen, Yichen, Nicholas C. Harris, Scott Skirlo, Mihika Prabhu, Tom Baehr-Jones, Michael Hochberg, Xin Sun, et al. 2017. “Deep Learning with Coherent Nanophotonic Circuits.” Nature Photonics 11 (7): 441–46. https://doi.org/10.1038/nphoton.2017.93.\n\n\nShi, Yang, Junyu Ren, Guanyu Chen, Wei Liu, Chuqi Jin, Xiangyu Guo, Yu Yu, and Xinliang Zhang. 2022. “Nonlinear Germanium-Silicon Photodiode for Activation and Monitoring in Photonic Neuromorphic Networks.” Nature Communications 13 (1). https://doi.org/10.1038/s41467-022-33877-7.\n\n\nTait, Alexander N., Allie X. Wu, Thomas Ferreira de Lima, Ellen Zhou, Bhavin J. Shastri, Mitchell A. Nahmias, and Paul R. Prucnal. 2016. “Microring Weight Banks.” IEEE Journal of Selected Topics in Quantum Electronics 22 (6): 312–25. https://doi.org/10.1109/JSTQE.2016.2573583."
+    "text": "Bibliography\n\n\n\n\nChen, Tao, Jeroen {van Gelder}, Bram {van de Ven}, et al. 2020. “Classification with a Disordered Dopant-Atom Network in Silicon.” Nature 577 (January): 341–45. https://doi.org/10.1038/s41586-019-1901-0.\n\n\nMorichetti, Francesco, Stefano Grillanda, Marco Carminati, et al. 2014. “Non-Invasive on-Chip Light Observation by Contactless Waveguide Conductivity Monitoring.” IEEE Journal of Selected Topics in Quantum Electronics 20 (4): 292–301. https://doi.org/10.1109/JSTQE.2014.2300046."
   }
 ]
